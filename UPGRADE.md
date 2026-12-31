@@ -1,5 +1,13 @@
 # Upgrade Guide
 
+## Upgrading to 4.11.1
+
+Bug fix, no action required beyond `composer update oliweb/statamic-privacy-analytics`.
+
+The addon stylesheet declared `.hidden { display: none }` outside any CSS layer, overriding the Control Panel's responsive utilities (`hidden md:flex`). Most visibly, the **Save** button was missing on taxonomy term forms. The addon utilities now live in Statamic's `addon-utilities` layer.
+
+---
+
 ## Upgrading to 4.11
 
 ### No breaking changes

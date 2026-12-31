@@ -1,5 +1,6 @@
 /* Tailwind v4 — utilitaires uniquement (pas de preflight pour éviter les conflits avec le CP Statamic) */
-@import "tailwindcss/utilities";
+/* Couche addon-utilities : sinon `.hidden` (hors couche) écrase les `md:flex` du CP */
+@import "tailwindcss/utilities" layer(addon-utilities);
 @source "../js/**/*.vue";
 @source "../views/**/*.antlers.html";
 

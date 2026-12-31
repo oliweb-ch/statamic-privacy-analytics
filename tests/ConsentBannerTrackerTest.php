@@ -8,9 +8,8 @@ use PHPUnit\Framework\Attributes\Test;
 /**
  * Tests de ConsentBanner::tracker() après unification Vite.
  *
- * Le bundle IIFE (resources/dist/tracker.js) est créé temporairement dans setUp/tearDown
- * pour les tests qui nécessitent un fichier existant. Les tests de "bundle absent"
- * s'appuient sur l'absence de ce fichier en environnement de test (pas de `npm run build`).
+ * resources/dist/tracker.js est versionné et livré avec le package : setUp le met de côté
+ * (pour tester le cas "bundle absent" ou écrire un stub) et tearDown le restaure.
  *
  * Couverture :
  *   1. Stratégie non-full → chaîne vide (middleware gère le tracking)
@@ -22,6 +21,8 @@ class ConsentBannerTrackerTest extends TestCase
 {
     private string $bundlePath;
 
+    private ?string $original = null;
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -30,11 +31,18 @@ class ConsentBannerTrackerTest extends TestCase
         if (!is_dir(dirname($this->bundlePath))) {
             mkdir(dirname($this->bundlePath), 0755, true);
         }
+
+        if (file_exists($this->bundlePath)) {
+            $this->original = file_get_contents($this->bundlePath);
+            unlink($this->bundlePath);
+        }
     }
 
     protected function tearDown(): void
     {
-        if (file_exists($this->bundlePath)) {
+        if ($this->original !== null) {
+            file_put_contents($this->bundlePath, $this->original);
+        } elseif (file_exists($this->bundlePath)) {
             unlink($this->bundlePath);
         }
         parent::tearDown();
